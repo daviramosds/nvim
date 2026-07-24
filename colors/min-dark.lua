@@ -59,7 +59,7 @@ for group, spec in pairs({
   Whitespace = { fg = c.guide },
   NonText = { fg = c.gray_darker },
   EndOfBuffer = { fg = c.bg },
-  WinSeparator = { fg = "#2f2f2f" },
+  WinSeparator = { fg = c.bg, bg = c.bg },
   StatusLine = { fg = "#7e7e7e", bg = c.bg_alt },
   StatusLineNC = { fg = c.gray_darker, bg = c.bg_alt },
   TabLine = { fg = c.gray, bg = c.bg_alt },
@@ -226,6 +226,7 @@ for group, spec in pairs({
   SnacksIndentScope = { fg = c.guide_active },
   IblIndent = { fg = c.guide },
   IblScope = { fg = c.guide_active },
+  SnacksPickerTree = { fg = c.guide }, -- guias do explorer sutis, estilo VSCode
   WhichKeyFloat = { bg = c.bg_alt },
   BlinkCmpMenu = { fg = "#d0d0d0", bg = c.bg_input },
   BlinkCmpMenuBorder = { fg = c.gray_darker, bg = c.bg_input },
