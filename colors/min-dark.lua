@@ -91,8 +91,8 @@ for group, spec in pairs({
   -- Sintaxe base
   Comment = { fg = c.comment, italic = true },
   Constant = { fg = c.blue },
-  String = { fg = c.string },
-  Character = { fg = c.string },
+  String = { fg = c.string_alt }, -- string.quoted = #ffab70 no VSCode (laranja)
+  Character = { fg = c.string_alt },
   Number = { fg = c.fg_bright },
   Boolean = { fg = c.blue },
   Float = { fg = c.fg_bright },
@@ -128,7 +128,8 @@ for group, spec in pairs({
   ["@constant"] = { fg = c.blue },
   ["@constant.builtin"] = { fg = c.blue },
   ["@module"] = { fg = c.blue },
-  ["@string"] = { fg = c.string },
+  ["@string"] = { fg = c.string_alt }, -- strings com aspas = laranja (VSCode)
+  ["@string.documentation"] = { fg = c.comment }, -- docstring = cor de comentario
   ["@string.escape"] = { fg = c.string_alt },
   ["@string.regexp"] = { fg = c.string_alt },
   ["@string.special.url"] = { fg = c.string_alt, underline = true },
@@ -216,6 +217,29 @@ for group, spec in pairs({
   NeoTreeNormal = { fg = "#9e9e9e", bg = c.bg_alt },
   NeoTreeNormalNC = { fg = "#9e9e9e", bg = c.bg_alt },
   NeoTreeGitIgnored = { fg = c.gray_darker },
+  -- Estilo VSCode: texto de pasta = mesma cor neutra do arquivo, SEM bold,
+  -- desacoplado da cor do icone. So o icone/git status colore.
+  NeoTreeDirectoryName = { fg = c.fg },
+  NeoTreeDirectoryIcon = { fg = c.fg_dim }, -- icone de pasta sutil (Min = mono)
+  NeoTreeFileName = { fg = c.fg },
+  NeoTreeFileNameOpened = { fg = c.fg },
+  NeoTreeFileIcon = {}, -- deixa termicons/devicons colorir o icone do arquivo
+  NeoTreeRootName = { fg = c.fg_bright, bold = true }, -- header do projeto (VSCode)
+  NeoTreeIndentMarker = { fg = c.guide }, -- guias de indent sutis
+  NeoTreeExpander = { fg = c.gray }, -- chevron › ⌄
+  NeoTreeCursorLine = { bg = c.bg_sel },
+  NeoTreeDimText = { fg = c.gray_dark },
+  NeoTreeMessage = { fg = c.gray_dark, italic = true },
+  NeoTreeModified = { fg = c.string_alt }, -- dot ● de nao-salvo
+  NeoTreeTitleBar = { fg = c.fg_bright, bg = c.bg_alt },
+  -- Git status colorindo o TEXTO (use_git_status_colors), cores do VSCode
+  NeoTreeGitModified = { fg = c.string_alt },
+  NeoTreeGitAdded = { fg = "#7cb87c" },
+  NeoTreeGitUntracked = { fg = "#7cb87c" },
+  NeoTreeGitDeleted = { fg = c.red_soft },
+  NeoTreeGitConflict = { fg = c.orange },
+  NeoTreeGitStaged = { fg = "#7cb87c" },
+  NeoTreeGitUnstaged = { fg = c.string_alt },
   TelescopeNormal = { fg = c.fg, bg = c.bg_alt },
   TelescopeBorder = { fg = c.gray_darker, bg = c.bg_alt },
   TelescopeSelection = { fg = "#f5f5f5", bg = c.bg_sel },
@@ -236,6 +260,34 @@ for group, spec in pairs({
   BlinkCmpDoc = { fg = c.fg, bg = c.bg_alt },
   BlinkCmpDocBorder = { fg = c.gray_darker, bg = c.bg_alt },
   LspInlayHint = { fg = c.gray_darker, bg = c.bg_sel },
+
+  -- Bufferline (tabs) — bufferline auto-deriva e escurece demais (#111).
+  -- Forca as cores de tab do Min Dark: barra #1a1a1a, tab ativa #1f1f1f.
+  BufferLineFill = { fg = c.gray, bg = c.bg_alt }, -- editorGroupHeader.tabsBackground
+  BufferLineBackground = { fg = c.gray, bg = c.bg_alt }, -- tab inativa
+  BufferLineBufferVisible = { fg = c.gray, bg = c.bg_alt },
+  BufferLineBufferSelected = { fg = "#fafafa", bg = c.bg, bold = true }, -- tab ativa
+  BufferLineTab = { fg = c.gray, bg = c.bg_alt },
+  BufferLineTabSelected = { fg = "#fafafa", bg = c.bg },
+  BufferLineTabSeparator = { fg = c.bg_alt, bg = c.bg_alt },
+  BufferLineTabSeparatorSelected = { fg = c.bg_alt, bg = c.bg },
+  BufferLineTabClose = { fg = c.gray, bg = c.bg_alt },
+  BufferLineCloseButton = { fg = c.gray, bg = c.bg_alt },
+  BufferLineCloseButtonVisible = { fg = c.gray, bg = c.bg_alt },
+  BufferLineCloseButtonSelected = { fg = c.gray, bg = c.bg },
+  BufferLineModified = { fg = c.string_alt, bg = c.bg_alt },
+  BufferLineModifiedVisible = { fg = c.string_alt, bg = c.bg_alt },
+  BufferLineModifiedSelected = { fg = c.string_alt, bg = c.bg },
+  BufferLineSeparator = { fg = c.bg_alt, bg = c.bg_alt },
+  BufferLineSeparatorVisible = { fg = c.bg_alt, bg = c.bg_alt },
+  BufferLineSeparatorSelected = { fg = c.bg_alt, bg = c.bg },
+  -- Barra de acento a esquerda da tab ativa (tab.activeBorderTop do VSCode)
+  BufferLineIndicatorSelected = { fg = c.blue, bg = c.bg },
+  BufferLineIndicatorVisible = { fg = c.bg_alt, bg = c.bg_alt },
+  BufferLineDuplicate = { fg = c.gray_dark, bg = c.bg_alt },
+  BufferLineDuplicateVisible = { fg = c.gray_dark, bg = c.bg_alt },
+  BufferLineDuplicateSelected = { fg = c.gray_dark, bg = c.bg },
+  BufferLineOffsetSeparator = { fg = c.bg_alt, bg = c.bg_alt }, -- separador do neo-tree
 }) do
   hl(group, spec)
 end
