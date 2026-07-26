@@ -195,7 +195,7 @@ for group, spec in pairs({
   DiagnosticWarn = { fg = c.warn },
   DiagnosticInfo = { fg = c.info },
   DiagnosticHint = { fg = c.gray_dark },
-  DiagnosticUnnecessary = { fg = c.gray_darker },
+  DiagnosticUnnecessary = { fg = "#5f6b78" }, -- fade legível tipo opacity 0.5 do VSCode
   DiagnosticUnderlineError = { undercurl = true, sp = c.err },
   DiagnosticUnderlineWarn = { undercurl = true, sp = c.warn },
   DiagnosticUnderlineInfo = { undercurl = true, sp = c.info },
