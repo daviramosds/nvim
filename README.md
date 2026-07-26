@@ -5,11 +5,17 @@ Neovim config on top of [LazyVim](https://github.com/LazyVim/LazyVim).
 ## Install
 
 ```sh
-git clone https://github.com/davirdsousa/nvim ~/.config/nvim
-nvim
+git clone https://github.com/daviramosds/nvim ~/.config/nvim
+cd ~/.config/nvim && ./setup.sh   # installs neovim, JetBrainsMono Nerd Font, plugins
 ```
 
-Plugins bootstrap on first launch, pinned by `lazy-lock.json`.
+Or bootstrap on a fresh machine in one line:
+
+```sh
+bash <(curl -fsSL https://raw.githubusercontent.com/daviramosds/nvim/main/setup.sh)
+```
+
+Plugins bootstrap on first launch (or via `setup.sh`), pinned by `lazy-lock.json`.
 
 ## What differs from the starter
 
