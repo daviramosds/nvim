@@ -70,6 +70,20 @@ else
   fc-cache -f "$FONT_DIR" >/dev/null
 fi
 
+# termicons — lua/plugins/icons.lua routes every icon provider through
+# termicons.nvim, which maps them onto U+D000..U+D200. No Nerd Font covers that
+# range, so without this font the icon cells render blank.
+if fc-list | grep -qi "termicons"; then
+  log "termicons already present"
+else
+  log "installing termicons font"
+  mkdir -p "$FONT_DIR/termicons"
+  curl -fsSL -o "$FONT_DIR/termicons/termicons.ttf" https://termicons.mskelton.dev/termicons.ttf
+  fc-cache -f "$FONT_DIR" >/dev/null
+fi
+# The terminal must map that range to termicons: wezterm.lua lists it in
+# font_with_fallback; kitty needs `symbol_map U+D000-U+D200 termicons`.
+
 # 5. bootstrap plugins headless (pinned by lazy-lock.json) ------------------
 log "bootstrapping plugins (Lazy sync) — this may take a minute"
 nvim --headless "+Lazy! sync" +qa 2>/dev/null || warn "headless sync had warnings — open nvim and run :Lazy sync"
