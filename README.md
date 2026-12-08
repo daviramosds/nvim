@@ -21,8 +21,9 @@ Plugins bootstrap on first launch (or via `setup.sh`), pinned by `lazy-lock.json
 
 | Where | What |
 |---|---|
-| `colors/min-dark.lua` | Custom dark colorscheme, native (no plugin) |
-| `lua/plugins/colorscheme.lua` | Sets `min-dark` as default |
+| `colors/midnight.lua` | Midnight colorscheme (same palette as the Orca/VS Code/WezTerm theme), native (no plugin) |
+| `colors/min-dark.lua` | Previous dark colorscheme, kept as an alternative |
+| `lua/plugins/colorscheme.lua` | Sets `midnight` as default |
 | `lua/config/options.lua` | `pumblend=0`, absolute line numbers |
 | `lua/config/autocmds.lua` | Spell-check off, keeps soft wrap in text/markdown |
 
